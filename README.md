@@ -2,6 +2,27 @@
 
 Official Windows package repository for the RitualDev-Lab AI agent defense, kernel sandboxing, and database guardrails suite via [Scoop](https://scoop.sh/).
 
+### Zero-Friction 30-Second Quickstart (Windows)
+
+```powershell
+scoop bucket add ritual https://github.com/RitualDev-Lab/scoop-bucket; scoop install poly dbshield promptshield
+```
+
+<p align="center">
+  <img src="assets/demo.gif" alt="RitualDev Scoop Bucket Demo" width="820" />
+</p>
+
+> 7-second terminal demo (see [`assets/demo.tape`](assets/demo.tape)): Installing native Windows CLI tools without admin UAC prompts or MSI wizards.
+
+### Hard Benchmarks: Manual Setup vs Scoop Bucket
+
+| Windows Install Flow | Manual Release Zip + PATH Edit | `scoop bucket add ritual` | Improvement |
+| :--- | :---: | :---: | :---: |
+| **UAC / Admin rights** | Required by MSI installers | **Zero admin UAC required** | **Clean user-space shim** |
+| **Hash & upgrade hygiene** | Manual downloads & stale EXEs | **Auto SHA-256 check + `scoop update *`** | **1-command multi-tool updates** |
+| **Setup time** | 3–5 minutes per binary | **< 10 seconds** | **Clean uninstall (`scoop rm`)** |
+
+
 ## 🚀 Installation on Windows
 
 ### 1. Add the Ritual bucket:
