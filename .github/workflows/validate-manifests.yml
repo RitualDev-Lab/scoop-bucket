@@ -19,6 +19,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Check every manifest declares checkver + autoupdate (so versions can't silently rot)
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+          missing = []
+          for path in sorted(glob.glob("bucket/*.json")):
+              m = json.load(open(path, encoding="utf-8"))
+              if "checkver" not in m or "autoupdate" not in m:
+                  missing.append(path)
+          if missing:
+              print("Manifests missing checkver/autoupdate:", file=sys.stderr)
+              for p in missing: print(" -", p, file=sys.stderr)
+              sys.exit(1)
+          print("All manifests declare checkver + autoupdate.")
+          PY
+
       - name: Validate Scoop JSON manifests and verify SHA-256 checksums
         run: |
           python3 - <<'PY'
